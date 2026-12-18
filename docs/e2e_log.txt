@@ -1,0 +1,28 @@
+== 1. 首次访问：SW 注册与缓存清单 ==
+  navigator.serviceWorker.controller: True
+  caches.keys(): ["qisi-app-v7"]
+  缓存条目: {"qisi-app-v7":["/app/manifest.webmanifest","/app/icons/icon-180.png","/app/icons/icon-192.png","/app/icons/icon-512.png","/app/assets/index-D528TTo7.css","/app/assets/index-CE6Um0XW.js","/app/assets/index-BsvmXwpW.js","/app/"]}
+  saved pwa1_online.png 38582 B
+
+== 2. 断网刷新：壳是否可用 ==
+  页面状态: shell-visible | 侧栏标题: 启思 · 学习助手
+  离线提示条: 无法连接后端服务，请确认已启动 uvicorn（界面为缓存的应用壳，数据不可用）
+重试
+  saved pwa2_offline_shell.png 40703 B
+
+== 3. 在线取题 → 断网提交入队 ==
+  在线取题: 调和级数为什么发散　调和级数的部分和增长量级是？
+  提交结果提示: 已离线保存，联网后自动同步（u_1001_1797593664069_42e4qm）
+  角标: 待同步 1 条
+  localStorage 队列长度: 1
+  saved pwa3_offline_queued.png 70850 B
+
+== 4. 恢复网络：自动同步 ==
+  同步后角标: NONE | 队列长度: 0 | done 列表: 3
+  服务端事件数: 9
+  saved pwa4_synced.png 69346 B
+
+== 5. 幂等：同一 client_id 连发两次 ==
+  第 1 次 duplicate: False  mastery: 0.55
+  第 2 次 duplicate: True  mastery: 0.55
+  事件总数（只应 +1）: 10
