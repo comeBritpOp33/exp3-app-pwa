@@ -215,6 +215,11 @@ def answer(req: AnswerReq):
         raise HTTPException(status_code=422, detail=str(e))
 
 
+@app.get("/api/report/{uid}")
+def report(uid: str):
+    return orchestrator.report(uid)
+
+
 @app.get("/api/events/{uid}")
 def events(uid: str):
     rows = [e for e in orchestrator.events if e["learner_id"] == uid]
