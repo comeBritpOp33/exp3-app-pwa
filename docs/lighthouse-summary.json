@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:8000/app/",
+  "lighthouseVersion": "13.9.0",
+  "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "failing": [
+    "redirects",
+    "unused-javascript",
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+  ]
+}
