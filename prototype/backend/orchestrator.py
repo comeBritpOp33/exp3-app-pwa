@@ -287,6 +287,18 @@ class Orchestrator:
                                 "ts": result["ts"]})
             return result
 
+    def report(self, uid: str) -> dict:
+        """按知识点汇总事件数（供报告 4.4 的「事件数」对照，也用于前端回显）。"""
+        per_node: Dict[str, dict] = {}
+        for e in self.events:
+            if e["learner_id"] != uid:
+                continue
+            row = per_node.setdefault(e["node_id"], {"answered": 0, "correct": 0})
+            row["answered"] += 1
+            row["correct"] += int(bool(e["correct"]))
+        return {"uid": uid, "total": sum(v["answered"] for v in per_node.values()),
+                "nodes": per_node}
+
     # ------------------------------------------------------------ 连通性自检
     def probe(self) -> Dict[str, object]:
         if not self.llm.enabled:
